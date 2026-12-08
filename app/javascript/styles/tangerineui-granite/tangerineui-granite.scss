@@ -1,3 +1,30 @@
+@font-face {
+    font-family: Fredoka;
+    font-style: normal;
+    font-weight: 300 700;
+    font-stretch: 75% 125%;
+    font-display: swap;
+    src: url('@/styles/tangerineui-fonts/fredoka-hebrew.woff2') format('woff2');
+    unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+    font-family: Fredoka;
+    font-style: normal;
+    font-weight: 300 700;
+    font-stretch: 75% 125%;
+    font-display: swap;
+    src: url('@/styles/tangerineui-fonts/fredoka-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: Fredoka;
+    font-style: normal;
+    font-weight: 300 700;
+    font-stretch: 75% 125%;
+    font-display: swap;
+    src: url('@/styles/tangerineui-fonts/fredoka-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /*  Tangerine UI for Mastodon 🍊
 
     A Tangerine redesign for Mastodon's Web UI.
@@ -9,13 +36,13 @@
 
 /* 📄 Meta */
 :root {
-    --version: "v3.0.0-beta.2";
+    --version: "v3.0.0";
 
     --variant-name: "Granite";
     --variant-emoji: "\1FAA8\00A0";
     --variant: var(--variant-emoji) var(--variant-name);
 
-    --meta: 'Tangerine UI for Mastodon: ' var(--version) ' \00B7 ' var(--variant);
+    --meta: 'Tangerine Neue for Mastodon: ' var(--version) ' \00B7 ' var(--variant);
 }
 
 /* 🌀 Motion */
@@ -65,7 +92,8 @@
 /* Mastodon 4.6 drives the colour scheme via [data-color-scheme] on <html>
    (default = dark), not prefers-color-scheme. Match that mechanism. */
 :root[data-color-scheme="dark"],
-:root:not([data-color-scheme]) {
+:root:not([data-color-scheme]),
+.app-body [data-color-scheme="dark"] {
         --color-bg: #111111;
         --gradient-bg: linear-gradient(90deg, var(--color-bg), var(--color-bg));
         --color-fg: #e3e6ea;
@@ -97,7 +125,8 @@
 }
 
 /* 🎯 Mastodon 4.6 design tokens */
-:root:root {
+:root:root,
+.app-body [data-color-scheme] {
     /* Text */
     --color-text-primary: var(--color-content-fg);
     --color-text-secondary: #5a534d;
@@ -157,7 +186,8 @@
     --color-border-media: rgba(255, 255, 255, 0.15);
 }
 
-:root:root:is([data-theme-color], :has([class*="_comp_columns_area_"])) {
+:root:root:is([data-theme-color], :has([class*="_comp_columns_area_"], .form-container, .admin-wrapper > .content-wrapper:last-child)),
+.app-body [data-color-scheme] {
     --base-color-bg: var(--color-content-bg);
     --base-color-bg-desktop: var(--color-bg);
     --base-color-fg: var(--color-content-fg);
@@ -171,8 +201,11 @@
     --color-bg-highlight: color-mix(in srgb, var(--color-accent) 10%, transparent);
     --color-border-strong: var(--color-fg);
     --color-border-input: var(--color-lines);
+    --color-border-column: var(--color-lines);
     --shadow-strength-primary: 12%;
     --color-shadow-primary: color-mix(in srgb, #000000 var(--shadow-strength-primary), transparent);
+    --tng-scrim-strength: 40%;
+    --color-bg-overlay: color-mix(in srgb, #000000 var(--tng-scrim-strength), transparent);
     --overlay-icon-shadow: drop-shadow(0 0 8px var(--color-shadow-primary));
     --color-graph-primary-stroke: var(--color-accent);
     --color-graph-primary-fill: var(--color-content-bg-focus);
@@ -184,7 +217,8 @@
 
 /* A11y: dark-mode default-theme contrast fixes */
 :root:root[data-color-scheme="dark"],
-:root:root:not([data-color-scheme]) {
+:root:root:not([data-color-scheme]),
+.app-body [data-color-scheme="dark"] {
         --color-text-secondary: #a0a0a0;
         --color-text-tertiary: #909090;
         --color-text-error: #ff8d99;
@@ -194,6 +228,11 @@
         --color-bg-warning-base: #7a4d00;
         --color-bg-success-base: #0a6e38;
         --shadow-strength-primary: 45%;
+        --tng-scrim-strength: 70%;
+}
+:root:root:is([data-color-scheme="dark"], :not([data-color-scheme])):is([data-theme-color], :has([class*="_comp_columns_area_"], .form-container, .admin-wrapper > .content-wrapper:last-child)) {
+    --shadow-strength-primary: 45%;
+    --tng-scrim-strength: 70%;
 }
 
 /* ♿ High-contrast mode (OS prefers-contrast + Mastodon data-contrast) */
@@ -721,6 +760,16 @@ body.app-body  {
     color: var(--color-fg);
     font-family: ui-rounded, "mastodon-font-sans-serif", sans-serif;
 }
+:where(html:not(:has(> body > .logo-resources))) body.app-body {
+    font-family: Fredoka, ui-rounded, "SF Pro Rounded", "mastodon-font-sans-serif", sans-serif;
+}
+:root:root:not(.system-font):where(:not(:has(> body > .logo-resources))) {
+    --font-body: Fredoka, ui-rounded, "SF Pro Rounded", "mastodon-font-sans-serif", Inter, sans-serif;
+    --font-heading: Fredoka, ui-rounded, "SF Pro Rounded", "mastodon-font-sans-serif", Inter, sans-serif;
+}
+:where(html:not(:has(> body > .logo-resources))) .app-body :is(:is([class*="_comp_button_redesign__base"], [class*="_comp_button__base"]), :is([class*="_comp_button_redesign__label"], [class*="_comp_button__label"]), .button, .display-name strong, .display-name__html, [class*="_comp_status_header__nameLink"], :is([class*="_navigation_panel_redesign_navigation_link__label"], [class*="_feat_navigation_panel_navigation_link__label"])) {
+    font-weight: 600;
+}
 
 ::selection {
     color: var(--color-accent-fg);
@@ -988,6 +1037,15 @@ body.app-body  {
     border-bottom: 0;
     border-radius: 0;
     padding-bottom: 20px;
+}
+@media screen and (min-width: 771px) {
+    .app-body [class*="_comp_column_header__layout"] {
+        border: 1px solid var(--color-lines);
+        border-bottom: 0;
+    }
+    .app-body [class*="_comp_column_header__root"]::after {
+        inset-inline: 1px;
+    }
 }
 .app-body .dismissable-banner + .scrollable {
     border-top-left-radius: 0;
@@ -1830,7 +1888,7 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .not
 .app-body a.status-link:not(.mention, .hashtag),
 .app-body .status__content a.unhandled-link,
 .app-body a:is(.status-link, .mention, .navigation-bar__profile-edit) span,
-.app-body :is(.account__header__fields, .account__header__content) a span {
+.app-body :is(.account__header__fields, .account__header__content, [class*="_account_bio__bio"], [class*="_feat_account_edit__bio"]) a span {
     text-decoration-line: underline;
     text-decoration-color: color-mix(in srgb, var(--color-accent), transparent 55%);
     text-decoration-thickness: 2px;
@@ -1839,7 +1897,7 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .not
 .app-body a.status-link:not(.mention, .hashtag):is(:active, :focus, :hover),
 .app-body .status__content a.unhandled-link:hover,
 .app-body a:is(.status-link, .mention, .navigation-bar__profile-edit):is(:active, :focus, :hover) span,
-.app-body :is(.account__header__fields, .account__header__content, .trends__item__name) a:is(:active, :focus, :hover) span,
+.app-body :is(.account__header__fields, .account__header__content, [class*="_account_bio__bio"], [class*="_feat_account_edit__bio"], .trends__item__name) a:is(:active, :focus, :hover) span,
 .app-body
     :is(
         .detailed-status__display-name,
@@ -1857,7 +1915,7 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .not
         text-underline-offset: 2px;
 }
 .app-body a.mention:is(:active, :focus, :hover),
-.app-body :is(.account__header__fields, .account__header__content) a:is(:active, :focus, :hover),
+.app-body :is(.account__header__fields, .account__header__content, [class*="_account_bio__bio"], [class*="_feat_account_edit__bio"]) a:is(:active, :focus, :hover),
 .app-body :is(.detailed-status__datetime, .status__relative-time):is(:active, :focus, :hover) {
     text-decoration: none !important;
 }
@@ -2478,7 +2536,11 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .not
     border-radius: 8px;
     overflow: hidden;
 }
-.app-body :is(.status, .detailed-status) .poll__option {
+/* Scoped to the post's poll, not the composer's or the report dialog's. 5.0
+   rebuilt the post as a CSS module, so .status no longer wraps it; .poll does
+   in both versions. Without this the option loses its stacking and the bar
+   below paints over the label. */
+.app-body :is(.status, .detailed-status, .poll) .poll__option {
     border: 1px solid var(--color-lines-translucent);
     color: var(--color-content-fg);
     font-weight: 500;
@@ -2552,7 +2614,6 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .not
 }
 .app-body .poll__option:has(+ .poll__chart.leading) .poll__voted {
     right: 28px;
-    color: var(--color-confirm-fg);
 }
 .app-body .poll__chart {
     background: var(--color-lines);
@@ -2572,8 +2633,8 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .not
 .app-body .poll__chart.leading,
 .app-body .muted .poll__chart.leading,
 .app-body .poll__option:has(.poll__voted) + .poll__chart.leading {
-    background: var(--color-confirm);
-    opacity: .5;
+    background: color-mix(in srgb, var(--color-accent), transparent 60%);
+    opacity: 1;
 }
 .app-body .poll__option:has(.poll__voted) {
     border-color: var(--color-accent);
@@ -2585,16 +2646,24 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .not
 }
 .app-body .poll__option:has(+ .poll__chart.leading),
 .app-body .poll__option:has(.poll__voted):has(+ .poll__chart.leading) {
-    border-color: color-mix(in srgb, var(--color-confirm), transparent 30%);
+    border-color: var(--color-accent-lines);
     color: var(--color-content-fg);
     background-color: transparent;
-    background-size: 20px;
-    background-position: right 8px center;
-    background-repeat: no-repeat;
-    background-image: var(--icon-trophy);
+}
+.app-body .poll__option:has(+ .poll__chart.leading)::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    translate: 0 -50%;
+    background-color: var(--color-accent);
+    mask: var(--icon-trophy) center / contain no-repeat;
+    -webkit-mask: var(--icon-trophy) center / contain no-repeat;
 }
 .app-body .poll__option:has(.poll__voted):has(+ .poll__chart.leading) {
-    border-color: var(--color-confirm);
+    border-color: var(--color-accent);
 }
 
 /* Emoji picker */
@@ -3364,7 +3433,7 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
     inherits: true;
     initial-value: 0;
 }
-.app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"] {
+.app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"]) {
     --tng-pop: 0;
     --tng-ring: min(1, var(--tng-pop) * 2.2);
     --tng-burst: clamp(0, (var(--tng-pop) - .08) * 1.5, 1);
@@ -3375,8 +3444,8 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
     isolation: isolate;
 }
 @media (prefers-reduced-motion: no-preference) {
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::before,
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::after {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::before,
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::after {
         content: '';
         position: absolute;
         top: 50%;
@@ -3386,22 +3455,22 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
         z-index: -1;
         translate: -50% -50%;
     }
-    [dir="rtl"] .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::before,
-    [dir="rtl"] .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::after {
+    [dir="rtl"] .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::before,
+    [dir="rtl"] .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::after {
         translate: 50% -50%;
     }
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"][class*="_comp_button_redesign__iconOnly"]::before,
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"][class*="_comp_button_redesign__iconOnly"]::after {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"]):is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"])::before,
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"]):is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"])::after {
         inset-inline-start: 50%;
     }
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::before {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::before {
         width: 40px;
         height: 40px;
         box-shadow: inset 0 0 0 calc(1px + 6px * (1 - var(--tng-ring))) color-mix(in srgb, var(--tng-burst-color), transparent 40%);
         scale: calc(.35 + var(--tng-ring) * .8);
         opacity: calc(var(--tng-visible) * (1 - var(--tng-ring) * var(--tng-ring)));
     }
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::after {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::after {
         --r: calc(9px + 17px * sin(var(--tng-burst) * 90deg));
         --ri: calc(var(--r) * .72);
         --s: calc(2.2px * (1 - var(--tng-burst)));
@@ -3429,42 +3498,42 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
             calc(var(--ri) * -.9239) calc(var(--ri) * -.3827) 0 var(--si) var(--c2),
             calc(var(--ri) * -.3827) calc(var(--ri) * -.9239) 0 var(--si) var(--c1);
     }
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"] > svg {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"]) > svg {
         transform-origin: center;
     }
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"][aria-pressed="true"] {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])[aria-pressed="true"] {
         --tng-pop: 1;
     }
-    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"][aria-pressed="true"] {
+    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])[aria-pressed="true"] {
         transition: background-color .2s, color .2s, opacity .2s, scale 450ms var(--tng-spring), --tng-pop .85s linear;
     }
     :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button[class*="_comp_status__actionsButtonGap"][aria-pressed="true"] > svg {
         scale: calc(1 + .55 * sin(var(--tng-pop) * 540deg) * (1 - var(--tng-pop)) * (1 - var(--tng-pop)));
         rotate: calc(-16deg * sin(var(--tng-pop) * 720deg) * (1 - var(--tng-pop)));
     }
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]:not([class*="_comp_status__actionsButtonGap"], [class*="_comp_button_redesign__iconOnly"]) {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"]):not([class*="_comp_status__actionsButtonGap"], :is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"])) {
         --tng-burst-color-alt: color-mix(in srgb, var(--color-accent), var(--color-content-fg-bold) 25%);
     }
-    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]:not([class*="_comp_status__actionsButtonGap"], [class*="_comp_button_redesign__iconOnly"])[aria-pressed="true"] {
+    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"]):not([class*="_comp_status__actionsButtonGap"], :is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"]))[aria-pressed="true"] {
         transition: background-color .2s, color .2s, opacity .2s, scale 450ms var(--tng-spring), --tng-pop .9s cubic-bezier(.2, 1.25, .4, 1);
     }
-    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]:not([class*="_comp_status__actionsButtonGap"], [class*="_comp_button_redesign__iconOnly"])[aria-pressed="true"] > svg {
+    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"]):not([class*="_comp_status__actionsButtonGap"], :is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"]))[aria-pressed="true"] > svg {
         rotate: calc(var(--tng-pop) * 360deg);
         scale: calc(1 + .35 * sin(min(var(--tng-pop), 1) * 180deg));
     }
-    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__iconOnly"][aria-pressed="true"] {
+    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"])[aria-pressed="true"] {
         transition: background-color .2s, color .2s, opacity .2s, scale 450ms var(--tng-spring), --tng-pop .6s linear;
     }
-    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__iconOnly"][aria-pressed="true"] > svg {
+    :root:not(.reduce-motion) .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"])[aria-pressed="true"] > svg {
         translate: 0 calc(-7px * sin(min(var(--tng-pop) * 1.6, 1) * 180deg));
         scale: calc(1 + .22 * sin(clamp(0, var(--tng-pop) * 1.6 - .6, 1) * 180deg) * -1) calc(1 + .22 * sin(clamp(0, var(--tng-pop) * 1.6 - .6, 1) * 180deg));
     }
-    .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__iconOnly"]::after {
+    .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__iconOnly"], [class*="_comp_button__iconOnly"])::after {
         display: none;
     }
 }
-:root.reduce-motion .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::before,
-:root.reduce-motion .app-body [class*="_comp_status__actions"] > button[class*="_comp_button_redesign__toggle"]::after {
+:root.reduce-motion .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::before,
+:root.reduce-motion .app-body [class*="_comp_status__actions"] > button:is([class*="_comp_button_redesign__toggle"], [class*="_comp_button__toggle"])::after {
     display: none;
 }
 .app-body .status__action-bar .icon-button,
@@ -3811,10 +3880,25 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
 .app-body .video-player {
     transition: transform .3s;
 }
+:root {
+    --tng-media-lines: var(--color-lines-translucent);
+}
 .app-body .media-gallery__item {
     border-radius: 8px !important;
-    outline: 1px solid var(--color-lines-translucent);
+    outline: 1px solid var(--tng-media-lines);
     outline-offset: -1px;
+}
+.app-body [class*="_comp_status_attachments__galleryWrapper"] :is(.media-gallery__item, .media-gallery__item-thumbnail, .media-gallery__item-thumbnail img, .media-gallery__preview, .video-player, .audio-player) {
+    border-radius: var(--radius-4, 16px) !important;
+}
+.app-body [class*="_comp_status_attachments__galleryWrapper"] :is(.media-gallery__item, .video-player, .audio-player)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--tng-media-lines);
+    pointer-events: none;
 }
 
 /* Quote posts */
@@ -3918,6 +4002,10 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
     min-height: unset;
     width: auto;
 }
+.app-body [class*="_comp_status_attachments__galleryWrapperAspectForce"][class*="_comp_status_attachments__galleryWrapperAspectForce"] {
+    width: min(100%, calc(450px * (var(--aspect-ratio))));
+    max-height: 450px;
+}
 .app-body .status--in-thread .more-from-author {
     margin-inline-start: 0;
 }
@@ -3962,7 +4050,7 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
 .app-body .spoiler-button:hover ~ .media-gallery__item > .media-gallery__preview {
     outline: 1px solid var(--color-lines-translucent);
 }
-.app-body .media-gallery__actions__pill:not([class*="_comp_button_redesign"]) {
+.app-body .media-gallery__actions__pill:not([class*="_comp_button_redesign"], [class*="_comp_button__"]) {
     border-radius: 6px;
     padding: 3px 8px;
     font-weight: 500;
@@ -3983,7 +4071,7 @@ div[tabindex="-1"] + div[tabindex="-1"] > .status__wrapper > .status-reply.statu
     font-weight: bold;
 }
 
-.app-body :is(.media-gallery__alt__label, .media-gallery__gifv__label):not([class*="_comp_button_redesign"]) {
+.app-body :is(.media-gallery__alt__label, .media-gallery__gifv__label):not([class*="_comp_button_redesign"], [class*="_comp_button__"]) {
     background-color: rgba(0, 0, 0, .1);
     border-radius: 6px;
 }
@@ -4985,7 +5073,13 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
     top: unset;
     vertical-align: bottom;
 }
-.app-body .account__header__content a {
+/* 5.0 moved the bio into its own component (account_bio), which colours its
+   links like body text and underlines the links themselves; the theme draws
+   them in the accent and underlines the text inside them (see Links), so the
+   link's own line has to go or mentions show two. */
+.app-body .account__header__content a,
+.app-body [class*="_account_bio__bio"] a,
+.app-body [class*="_feat_account_edit__bio"] a {
     color: var(--color-accent);
     text-decoration: none;
 }
@@ -5776,7 +5870,12 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
     top: 50%;
     transform: translateY(-50%);
 }
-.app-body .search__input:where(:not(.active), .active) {
+/* 5.0 moved the search field's styling into a CSS module, so .search__input
+   no longer matches there and the field fell back to a transparent pill. The
+   new class is matched on the input only: the icon wrapper's class starts
+   with the same name (…__searchIcon). */
+.app-body .search__input:where(:not(.active), .active),
+.app-body input[class*="_comp_search__search"] {
     border-radius: 8px;
     background-color: var(--color-accent-bg);
     color: var(--color-content-fg);
@@ -5793,17 +5892,20 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
     border-radius: 8px;
 }
 .app-body .search__input::placeholder,
+.app-body input[class*="_comp_search__search"]::placeholder,
 .app-body .compose-form .spoiler-input__input::placeholder {
     font-weight: 500;
     color: var(--color-accent);
 }
-.app-body .search__input:focus {
+.app-body .search__input:focus,
+.app-body input[class*="_comp_search__search"]:focus {
     border-color: var(--color-accent);
     background-color: var(--color-content-bg);
     outline: 3px solid var(--color-accent-bg);
     border-radius: 8px;
 }
 .app-body .search__input:focus::placeholder,
+.app-body input[class*="_comp_search__search"]:focus::placeholder,
 .app-body .compose-form .spoiler-input__input:focus::placeholder {
     color: var(--color-content-fg);
     opacity: .4;
@@ -6593,9 +6695,14 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
     font-weight: 600;
     transition: all .3s;
 }
-.app-body .lists__item__title:hover {
-    color: var(--color-accent);
+.app-body .lists__item:has(a.lists__item__title) {
+    transition: background-color .3s;
+}
+.app-body .lists__item:has(a.lists__item__title):hover {
     background-color: var(--color-content-secondary-bg);
+}
+.app-body .lists__item:hover a.lists__item__title {
+    color: var(--color-accent);
 }
 .app-body .simple_form .input.with_label .label_input>label {
     color: var(--color-content-fg);
@@ -7155,6 +7262,9 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
 .app-body .visibility-dropdown__label {
     font-weight: 800;
 }
+:where(html:not(:has(> body > .logo-resources))) .app-body .visibility-dropdown__label {
+    font-weight: 600;
+}
 
 .app-body .visibility-modal__quote-warning {
     background: var(--color-accent-bg);
@@ -7320,7 +7430,21 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body [cla
     transform-origin: center;
     animation: t-modal-open 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.app-body :is([class*="_compose_redesign_trigger__composer"], [class*="_compose_redesign_trigger__composerMinimized"]) {
+.app-body :is([class*="_comp_column_header__title"], [class*="_comp_modal_shell_redesign__title"]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+.app-body [class*="_comp_form_fields_text_input__input"]:required:user-valid {
+    outline-color: color-mix(in srgb, var(--color-accent), transparent 50%);
+}
+:is(.app-body, .admin-wrapper, .form-container) .simple_form :is(input[type="text"], input[type="number"], input[type="email"], input[type="password"], input[type="url"], input[type="datetime-local"], textarea):required:valid {
+    border-color: color-mix(in srgb, var(--color-accent), transparent 50%);
+}
+.app-body [class*="_comp_form_fields_text_input__input"]:focus {
+    outline-color: var(--color-accent);
+}
+.app-body [class*="_feat_compose_trigger__composer"] {
     transform-origin: bottom center;
     animation:
         t-spring-rise 400ms var(--tng-spring),
@@ -7409,22 +7533,22 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
     initial-value: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-    :root:not(.reduce-motion) .app-body [class*="_comp_button_redesign__base"] {
+    :root:not(.reduce-motion) .app-body :is([class*="_comp_button_redesign__base"], [class*="_comp_button__base"]) {
         transition: background-color 200ms, color 200ms, opacity 200ms, scale 450ms var(--tng-spring);
     }
-    :root:not(.reduce-motion) .app-body [class*="_comp_button_redesign__base"]:active:not(:disabled, [aria-disabled="true"]) {
+    :root:not(.reduce-motion) .app-body :is([class*="_comp_button_redesign__base"], [class*="_comp_button__base"]):active:not(:disabled, [aria-disabled="true"]) {
         scale: 0.92;
         transition: background-color 200ms, color 200ms, opacity 200ms, scale 90ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
-    :root:not(.reduce-motion) .app-body [class*="_navigation_panel_redesign_navigation_link__link"].active {
+    :root:not(.reduce-motion) .app-body :is([class*="_navigation_panel_redesign_navigation_link__link"], [class*="_feat_navigation_panel_navigation_link__link"]).active {
         --tng-nav: 1;
         transition: background-color 200ms, color 200ms, --tng-nav 550ms linear;
     }
-    :root:not(.reduce-motion) .app-body [class*="_navigation_panel_redesign_navigation_link__link"].active [class*="_navigation_panel_redesign_navigation_link__icon"] > svg {
+    :root:not(.reduce-motion) .app-body :is([class*="_navigation_panel_redesign_navigation_link__link"], [class*="_feat_navigation_panel_navigation_link__link"]).active :is([class*="_navigation_panel_redesign_navigation_link__icon"], [class*="_feat_navigation_panel_navigation_link__icon"]) > svg {
         scale: calc(1 + .45 * sin(var(--tng-nav) * 540deg) * (1 - var(--tng-nav)) * (1 - var(--tng-nav)));
         rotate: calc(-12deg * sin(var(--tng-nav) * 360deg) * (1 - var(--tng-nav)));
     }
-    :root:not(.reduce-motion) .app-body [class*="_navigation_panel_redesign_navigation_link__link"]:active {
+    :root:not(.reduce-motion) .app-body :is([class*="_navigation_panel_redesign_navigation_link__link"], [class*="_feat_navigation_panel_navigation_link__link"]):active {
         scale: 0.97;
     }
     :root:not(.reduce-motion) .app-body [class*="_comp_menu__card"] {
@@ -7448,13 +7572,13 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
     [dir="rtl"] .app-body [class*="_comp_menu__card"][data-popover-placement="bottom-end"] { --tng-menu-origin: top left; --tng-menu-from: inset(0 30% 30% 0 round var(--radius-4, 16px)); }
     [dir="rtl"] .app-body [class*="_comp_menu__card"][data-popover-placement="top-start"] { --tng-menu-origin: bottom right; --tng-menu-from: inset(30% 0 0 30% round var(--radius-4, 16px)); }
     [dir="rtl"] .app-body [class*="_comp_menu__card"][data-popover-placement="top-end"] { --tng-menu-origin: bottom left; --tng-menu-from: inset(30% 30% 0 0 round var(--radius-4, 16px)); }
-    :root:not(.reduce-motion) .app-body [class*="_navigation_panel_redesign_navigation_link__badge"],
-    :root:not(.reduce-motion) .app-body [class*="_navigation_panel_redesign_navigation_link__iconWithDot"]::after {
+    :root:not(.reduce-motion) .app-body :is([class*="_navigation_panel_redesign_navigation_link__badge"], [class*="_feat_navigation_panel_navigation_link__badge"], [class*="_feat_navigation_panel_navigation_link__miniBadge"]),
+    :root:not(.reduce-motion) .app-body :is([class*="_navigation_panel_redesign_navigation_link__iconWithDot"], [class*="_feat_navigation_panel_navigation_link__iconWithDot"])::after {
         animation:
             t-pop-in 450ms var(--tng-spring),
             t-fade-in 120ms ease-out;
     }
-    :root:not(.reduce-motion) .app-body [class*="_navigation_panel_redesign_navigation_link__link"]:has([class*="_navigation_panel_redesign_navigation_link__badge"], [class*="_navigation_panel_redesign_navigation_link__iconWithDot"]) [class*="_navigation_panel_redesign_navigation_link__icon"] > svg {
+    :root:not(.reduce-motion) .app-body :is([class*="_navigation_panel_redesign_navigation_link__link"], [class*="_feat_navigation_panel_navigation_link__link"]):has(:is([class*="_navigation_panel_redesign_navigation_link__badge"], [class*="_feat_navigation_panel_navigation_link__badge"], [class*="_feat_navigation_panel_navigation_link__miniBadge"]), :is([class*="_navigation_panel_redesign_navigation_link__iconWithDot"], [class*="_feat_navigation_panel_navigation_link__iconWithDot"])) :is([class*="_navigation_panel_redesign_navigation_link__icon"], [class*="_feat_navigation_panel_navigation_link__icon"]) > svg {
         transform-origin: 50% 10%;
         animation: t-bell-wiggle 700ms ease-in-out 150ms;
     }
@@ -7519,6 +7643,430 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
     75%  { rotate: 3deg; }
     100% { rotate: 0deg; }
 }
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body [class*="_comp_tooltip__tooltip"] {
+        animation: t-tooltip-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+@keyframes t-tooltip-in {
+    from { opacity: 0; translate: 0 4px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+.app-body [class*="_comp_tab_list__tab"]:not([class*="_comp_tab_list__tabList"]) {
+    position: relative;
+}
+.app-body [class*="_comp_tab_list__tab"].active {
+    border-bottom-color: transparent;
+}
+.app-body [class*="_comp_tab_list__tab"].active::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--color-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body [class*="_comp_tab_list__tab"].active::after {
+        animation: t-underline-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+@keyframes t-underline-in {
+    from { scale: 0 1; }
+    to   { scale: 1 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body .media-modal :is(.zoomable-image, .video-player, .audio-player) {
+        animation: t-lightbox-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    :root:not(.reduce-motion) .app-body .media-modal :is(.media-modal__nav, .media-modal__buttons, .media-modal__pagination) {
+        animation: t-fade-in 260ms ease-out 160ms both;
+    }
+}
+@keyframes t-lightbox-in {
+    from { opacity: 0; scale: 0.94; }
+    to   { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body .account__avatar[class*="_comp_account_header__avatar"] {
+        animation: t-avatar-in 600ms var(--tng-spring) both;
+    }
+    :root:not(.reduce-motion) .app-body [class*="_comp_account_header__displayNameWrapper"] {
+        animation: t-rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    }
+}
+@keyframes t-avatar-in {
+    from { scale: 0.6; opacity: 0; }
+    to   { scale: 1; opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body .load-more.load-gap {
+        animation: t-drop-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+@keyframes t-drop-in {
+    from { opacity: 0; translate: 0 -10px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body [class*="_compose_components_attachments__mediaUpload"]:not([class*="mediaUploadPending"]) {
+        animation: t-tile-in 450ms var(--tng-spring) both;
+    }
+}
+@keyframes t-tile-in {
+    from { scale: 0.88; opacity: 0; }
+    to   { scale: 1; opacity: 1; }
+}
+.app-body [class*="_comp_card__root"] {
+    transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out;
+}
+.app-body [class*="_comp_card__root"]:is(:has(a[class*="primaryCardLink"]:hover), :not([class*="rootUnclickable"], :has(a[class*="primaryCardLink"]), :has(a:hover)):hover) {
+    border-color: var(--color-accent-lines);
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body [class*="_feat_compose__counterError"] {
+        display: inline-block;
+        animation: t-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+}
+@keyframes t-shake {
+    10%, 90% { translate: -1px 0; }
+    20%, 80% { translate: 2px 0; }
+    30%, 50%, 70% { translate: -3px 0; }
+    40%, 60% { translate: 3px 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body .column-settings {
+        animation: t-panel-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+@keyframes t-panel-in {
+    from { opacity: 0; translate: 0 -8px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body [class*="_comp_account_header__followButton"] > svg {
+        animation: t-pop-in 450ms var(--tng-spring) both;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    :root:not(.reduce-motion) .app-body [class*="_comp_form_fields_checkbox__checkbox"]:checked::before {
+        animation: t-tick-pop 320ms var(--tng-spring);
+    }
+}
+@keyframes t-tick-pop {
+    from { scale: 0.3; }
+    to   { scale: 1; }
+}
+.app-body .icon-button[class*="_comp_account_header__fieldOverflowButton"] {
+    padding: 0 2px;
+    border-radius: 6px;
+}
+.app-body .icon-button[class*="_comp_account_header__fieldOverflowButton"] > svg {
+    width: 16px;
+    height: 12px;
+}
+.app-body :is([class*="_feat_compose__root"], [class*="_comp_account_header__buttons"]) :is([class*="_comp_button_redesign__neutral"], [class*="_comp_button__neutral"]):is([class*="_comp_button_redesign__tonal"], [class*="_comp_button__tonal"]) {
+    --bg: var(--color-accent-bg);
+    --fg: var(--color-accent);
+    --bg-hover: color-mix(in srgb, var(--color-accent), var(--color-accent-bg) 80%);
+}
+.app-body :is([class*="_feat_compose__root"], [class*="_comp_account_header__buttons"]) :is([class*="_comp_button_redesign__neutral"], [class*="_comp_button__neutral"]):is([class*="_comp_button_redesign__tonal"], [class*="_comp_button__tonal"]):is([aria-pressed="true"], [aria-expanded="true"]) {
+    --bg: var(--color-accent);
+    --fg: var(--color-accent-fg);
+    background-color: var(--bg);
+    color: var(--fg);
+}
+
+/* 📝 Floating composer (5.0) */
+@media (min-width: 760px) {
+    .app-body [class*="_feat_compose_trigger__composer"] {
+        margin-inline: 28px;
+        max-height: calc(100vh - 48px);
+        border: 1px solid var(--color-lines);
+        border-radius: 20px;
+        background-color: color-mix(in srgb, var(--color-content-bg), transparent 8%);
+        -webkit-backdrop-filter: blur(24px) saturate(1.4);
+        backdrop-filter: blur(24px) saturate(1.4);
+        box-shadow:
+            0 1px 2px rgb(0 0 0 / 0.12),
+            0 12px 32px -6px rgb(0 0 0 / 0.3),
+            0 24px 64px -16px color-mix(in srgb, var(--color-accent) 25%, transparent);
+    }
+    .app-body [class*="_feat_compose_trigger__composer"]:has(> [class*="_feat_compose_trigger__composeForm"]) {
+        margin-inline: 0;
+        border: 0;
+        border-radius: var(--radius-6, 24px);
+        background-color: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+.app-body [class*="_feat_compose_trigger__composer"][data-fullscreen="false"]:has(> [class*="_feat_compose_trigger__composeForm"]) {
+    transform-origin: 100% 150%;
+}
+.app-body [class*="_feat_compose__header"] {
+    position: relative;
+    align-items: center;
+}
+.app-body [class*="_feat_compose__header"] > h2 {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    pointer-events: none;
+}
+.app-body [class*="_feat_compose__header"] > h2 + * {
+    margin-inline-start: auto;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"] {
+    inset-inline-end: 20px;
+    inset-block-end: 20px;
+    width: auto;
+    min-width: 200px;
+    max-width: min(320px, calc(100vw - 40px));
+    max-height: none;
+    margin: 0;
+    padding: 6px 8px 6px 20px;
+    border: 1px solid var(--color-lines);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--color-content-bg), transparent 8%);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.08),
+        0 8px 24px -6px rgb(0 0 0 / 0.22);
+    transition: border-color .2s, box-shadow .2s, translate .2s;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"]:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-lines));
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.08),
+        0 12px 28px -6px rgb(0 0 0 / 0.26);
+    translate: 0 -1px;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"] [class*="_feat_compose__header"] {
+    gap: 2px;
+}
+.app-body [class*="_feat_compose_trigger__composerMinimized"] [class*="_feat_compose__header"] > h2 {
+    position: static;
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-inline-end: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+    .app-body [class*="_feat_compose_trigger__composerMinimized"] {
+        transition: none;
+    }
+    .app-body [class*="_feat_compose_trigger__composerMinimized"]:hover {
+        translate: none;
+    }
+}
+.app-body [class*="_feat_compose__counter"] {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-fg-muted);
+}
+.app-body [class*="_feat_compose__counterError"] {
+    color: var(--color-text-error);
+}
+.app-body textarea[class*="_feat_compose__textarea"]:focus-visible {
+    outline: none;
+}
+
+/* 🧭 Sidebar order (5.0) */
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) {
+    --tng-nav-inset: 16px;
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) > :is(ul:is([class*="_navigation_panel_redesign__list"], [class*="_feat_navigation_panel__list"]), footer:is([class*="_navigation_panel_redesign__footer"], [class*="_feat_navigation_panel__footer"])),
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"] ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"]) {
+    display: contents;
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) > :first-child { order: -1; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) > :last-child { order: 99; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) :is(ul:is([class*="_navigation_panel_redesign__list"], [class*="_feat_navigation_panel__list"]), ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) > li {
+    order: 10;
+    margin-inline: var(--tng-nav-inset);
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) li:has(> a[href="/home"]) { order: 1; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) li:has(> a[href="/notifications"]) { order: 2; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) li:has(> a:is([href="/explore"], [href="/search"])) { order: 3; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) li:has(> a[href^="/public"]) { order: 4; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) li:has(> a[href="/conversations"]) { order: 5; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) li:has(> a[href="/bookmarks"]) { order: 6; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) li:has(> a[href^="/admin"]) { order: 7; }
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) :is([class*="_navigation_panel_redesign__newPostButton"], [class*="_feat_navigation_panel__newPostButton"]) {
+    order: 8;
+    margin: 0 var(--tng-nav-inset);
+    padding-block: 12px 4px;
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) :is([class*="_navigation_panel_redesign_account_card_and_menu__root"], [class*="_feat_navigation_panel_account_card_and_menu__root"]) {
+    order: 0;
+    width: auto;
+    margin: 0 var(--tng-nav-inset) 16px;
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"]:has(ul:is([class*="_navigation_panel_redesign__footerNav"], [class*="_feat_navigation_panel__footerNav"])) footer:is([class*="_navigation_panel_redesign__footer"], [class*="_feat_navigation_panel__footer"]) > :last-child {
+    order: 21;
+    margin: auto 24px 0;
+    padding-bottom: 24px;
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"] :is([class*="_navigation_panel_redesign_navigation_link__linkStacked"], [class*="_feat_navigation_panel_navigation_link__linkStacked"]) {
+    flex-direction: row;
+    row-gap: 0;
+    padding-inline: var(--space-2, 8px);
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-normal);
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"] :is([class*="_navigation_panel_redesign_navigation_link__linkStacked"], [class*="_feat_navigation_panel_navigation_link__linkStacked"])[aria-current="page"] {
+    font-weight: bold;
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"] :is([class*="_navigation_panel_redesign_navigation_link__linkStacked"], [class*="_feat_navigation_panel_navigation_link__linkStacked"]) :is([class*="_navigation_panel_redesign_navigation_link__label"], [class*="_feat_navigation_panel_navigation_link__label"]) {
+    text-align: start;
+}
+.app-body nav:is([class*="_navigation_panel_redesign__root"], [class*="_feat_navigation_panel__root"])[data-mode="static"] :is([class*="_navigation_panel_redesign_navigation_link__linkStacked"], [class*="_feat_navigation_panel_navigation_link__linkStacked"]) :is([class*="_navigation_panel_redesign_navigation_link__badge"], [class*="_feat_navigation_panel_navigation_link__badge"]) {
+    position: static;
+}
+
+/* 🧭 Sidebar rows (5.0 mini navigation) */
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] {
+    --header-height: 390px;
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-half, 2px);
+    margin-bottom: 0;
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) > * {
+    grid-column: 1 / -1;
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) :is([class*="_feat_navigation_panel_mini_nav__root"], [class*="_feat_navigation_panel_mini_nav__list"]) {
+    display: contents;
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) [class*="_feat_navigation_panel_mini_nav__list"] > li {
+    order: 1;
+    margin-bottom: var(--space-2, 8px);
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) > button {
+    order: 2;
+    margin-bottom: var(--space-2, 8px);
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li:has(> a:is([href="/notifications"], [href="/conversations"])) {
+    grid-column: 1 / -1;
+    order: 3;
+    margin-bottom: var(--space-half, 2px);
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li:has(> a[href="/conversations"]) {
+    order: 4;
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"]) {
+    justify-content: flex-start;
+    column-gap: var(--space-2, 8px);
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"])[aria-current="page"] {
+    font-weight: bold;
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"]) > .sr-only {
+    position: static;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    font-weight: 600;
+}
+.app-body nav[class*="_feat_navigation_panel__root"][data-mode="static"] > header:has(> [class*="_feat_navigation_panel_mini_nav__root"] > ul) li > a:is([href="/notifications"], [href="/conversations"]) > [class*="_feat_navigation_panel_navigation_link__miniBadge"] {
+    position: static;
+}
+html:has(nav[class*="_feat_navigation_panel__root"][data-mode="static"] [class*="_feat_navigation_panel_mini_nav__list"] > li > a:is([href="/notifications"], [href="/conversations"]):hover) [class*="_comp_tooltip__tooltip"] {
+    display: none;
+}
+html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body :is(.load-more, .load-gap) {
+    width: fit-content;
+    margin: 16px auto;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background-color: var(--color-accent-bg);
+    color: var(--color-accent);
+    font-weight: 600;
+}
+html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body :is(.load-more, .load-gap):is(:hover, :active) {
+    background-color: color-mix(in srgb, var(--color-accent), var(--color-accent-bg) 80%);
+}
+.app-body [class*="_comp_tags__tag"]:not([class*="_comp_tags__tagsWrapper"]) {
+    border-color: transparent;
+    background-color: var(--color-accent-bg);
+    color: var(--color-accent);
+    font-weight: 500;
+}
+.app-body button[class*="_comp_tags__tag"]:is(:hover, :focus) {
+    border-color: transparent;
+    background-color: color-mix(in srgb, var(--color-accent), var(--color-accent-bg) 80%);
+}
+.app-body [class*="_comp_tags__tag"][class*="_comp_tags__active"] {
+    background-color: var(--color-accent);
+    color: var(--color-accent-fg);
+}
+.app-body [class*="_comp_mini_card__card"] {
+    border-radius: 12px;
+}
+.app-body .notification-group__main > [class*="_comp_card__root"]:not([class*="_comp_card__rootUnclickable"]) {
+    cursor: pointer;
+}
+.app-body .button[class*="verifiedLinkHelpButton"],
+.app-body .button[class*="verifiedLinkHelpButton"]:is(:active, :focus) {
+    border-color: transparent;
+    border-radius: 999px;
+    background-color: var(--color-accent-bg);
+    color: var(--color-accent);
+}
+.app-body .button[class*="verifiedLinkHelpButton"]:hover {
+    background-color: color-mix(in srgb, var(--color-accent), var(--color-accent-bg) 80%);
+    color: var(--color-accent);
+}
+.app-body [class*="_feat_account_edit__imageButton"] {
+    border-color: rgb(255 255 255 / .18);
+    border-radius: 999px;
+    background-color: rgb(0 0 0 / .5);
+    color: #ffffff;
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+}
+.app-body [class*="_feat_account_edit__imageButton"]:hover {
+    background-color: rgb(0 0 0 / .65);
+}
+.app-body :is([class*="_comp_button_redesign__base"], [class*="_comp_button__base"]) .loading-indicator {
+    position: static;
+    transform: none;
+    color: inherit;
+}
+.app-body :is([class*="_comp_button_redesign__base"], [class*="_comp_button__base"]) .loading-indicator .circular-progress {
+    width: 16px;
+    height: 16px;
+    color: inherit;
+}
+.app-body [class*="_comp_button__base"] > [class*="_comp_button__loading"] {
+    color: inherit;
+}
+.app-body [data-color-scheme] :is([class*="_comp_button_redesign__contrastOnMedia"], [class*="_comp_button__onMedia"], [class*="_comp_button__media"]):not(:is([class*="_comp_button_redesign__accent"], [class*="_comp_button__accent"]), :is([class*="_comp_button_redesign__destructive"], [class*="_comp_button__destructive"])) {
+    --bg: rgb(0 0 0 / .5);
+    --bg-hover: rgb(0 0 0 / .65);
+    --fg: #ffffff;
+    border-color: rgb(255 255 255 / .18);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+}
 @keyframes t-spring-rise {
     from { translate: 0 48px; scale: 0.92; }
     to   { translate: 0 0; scale: 1; }
@@ -7529,7 +8077,7 @@ html:is([data-theme-color], :has([class*="_comp_columns_area_"])) .app-body .saf
 }
 @media (prefers-reduced-motion: reduce) {
     .app-body .modal-root__container > [class*="_comp_modal_shell_redesign__modal"],
-    .app-body :is([class*="_compose_redesign_trigger__composer"], [class*="_compose_redesign_trigger__composerMinimized"]) {
+    .app-body [class*="_feat_compose_trigger__composer"] {
         animation: none;
     }
 }
@@ -8064,6 +8612,22 @@ a:is(.active,
     content: var(--meta);
     color: var(--color-fg-muted);
     order: 10;
+}
+/* 4.6 rebuilt the footer as a CSS module (link_footer.module.scss) and 5.0
+   replaced it with another one (footer_links), so .link-footer above has not
+   matched since 4.6 and the signature line went missing. Same treatment on
+   the new hooks. The multi-column layout is left out, as above. */
+.app-body [class*="_link_footer__wrapper"]:not([data-context="multi-column"])::after {
+    content: var(--meta);
+    color: var(--color-fg-muted);
+}
+.app-body [class*="_footer_links__root"] {
+    color: var(--color-fg-muted);
+}
+.app-body [class*="_footer_links__root"]::after {
+    content: var(--meta);
+    display: block;
+    margin-top: 12px;
 }
 
 /* Server banner */
@@ -9525,7 +10089,7 @@ a:is(.active,
 /* Pinned badge: match the other post-header labels (boosted / show thread) —
    fully-rounded pill, page background, muted bold text, accent icon; reset the
    line-height it inherits from .status__info (which clipped the label). */
-.app-body ._feat_account_timeline__pinnedBadge {
+.app-body ._comp_status_header__pinnedBadge {
     line-height: normal;
     background-color: var(--color-bg);
     border-radius: 50px;
@@ -9533,11 +10097,11 @@ a:is(.active,
     font-weight: 600;
     padding: 4px 10px;
 }
-.app-body ._feat_account_timeline__pinnedBadge ._comp_badge__content {
+.app-body ._comp_status_header__pinnedBadge ._comp_badge__content {
     line-height: normal;
     overflow: visible;
 }
-.app-body ._feat_account_timeline__pinnedBadge .icon-pinned {
+.app-body ._comp_status_header__pinnedBadge .icon-pinned {
     fill: var(--color-accent);
     color: var(--color-accent);
 }
@@ -9547,12 +10111,57 @@ a:is(.active,
    These pages live outside .app-body and use <img class="logo logo--icon"
    src="logo.svg">, which can't be recoloured via fill — so replace the image
    content with the themed logo. */
-.sidebar-wrapper .logo--icon,
-.logo-container .logo {
+.sidebar-wrapper .logo--icon {
     content: var(--logo);
     width: 100px;
     height: 100px;
     object-fit: contain;
+}
+.logo-container .logo {
+    display: none;
+}
+.logo-container > a,
+.logo-container:not(:has(> a)) {
+    display: block;
+    width: 174px;
+    height: 44px;
+    margin-inline: auto;
+    background-image: var(--logo-wordmark);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+.logo-container > a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 6px;
+    border-radius: 8px;
+}
+.admin-wrapper :is(input[type="checkbox"], input[type="radio"]),
+.form-container :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--color-accent);
+}
+.admin-wrapper input[type="file"],
+.form-container input[type="file"] {
+    color: var(--color-content-fg-muted);
+    font: inherit;
+}
+.admin-wrapper input[type="file"]::file-selector-button,
+.form-container input[type="file"]::file-selector-button {
+    appearance: none;
+    margin-inline-end: 12px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--color-accent-bg);
+    color: var(--color-accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+.admin-wrapper input[type="file"]::file-selector-button:hover,
+.form-container input[type="file"]::file-selector-button:hover {
+    background-color: color-mix(in srgb, var(--color-accent), var(--color-accent-bg) 80%);
 }
 /* On narrow displays the sidebar swaps the big logo for the Mastodon wordmark
    (.logo--wordmark). Its "m" is a hard-coded gradient inside a <use> symbol that
